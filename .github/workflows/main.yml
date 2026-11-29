@@ -14,7 +14,7 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v10.1.0
         with:
-          python-version: '3.14'
+          python-version: "3.14"
       - name: Install dependencies
         run: uv sync
       - name: Install Playwright browser
@@ -23,5 +23,5 @@ jobs:
         run: uv run pylint src
       - name: Run robot tests
         run: bash run_robot_tests.sh
-      - name: Run unittests
-        run: uv run pytest src
+      - name: Run unittests with coverage
+        run: uv run coverage run -m pytest src

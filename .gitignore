@@ -9,3 +9,7 @@ results
 secret.env
 browser/
 references.bib
+.coverage
+htmlcov/
+coverage.xml
+test.db

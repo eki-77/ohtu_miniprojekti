@@ -1,0 +1,12 @@
+[run]
+branch = True
+source = src
+omit =
+    src/tests/*
+    src/app.py
+    src/index.py
+    src/db_helper.py
+
+[report]
+show_missing = True
+skip_empty = True
