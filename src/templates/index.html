@@ -2,7 +2,7 @@
 {% block body %}
 
     {% for message in get_flashed_messages() %}
-        <p> {{message}} </p>
+        <p class="centered-green"> {{message}} </p>
     {% endfor %}
 
     <p class="center">Current references count: {{count}}.</p>
