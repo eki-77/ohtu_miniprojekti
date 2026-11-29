@@ -65,6 +65,11 @@
   margin-top: 5xp;
 }
 
+.search {
+  gap: 6px;
+  margin-top: 15px;
+}
+
 .gray {
   color: rgb(138, 141, 145);
   font-style: italic;

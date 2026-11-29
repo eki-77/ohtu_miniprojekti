@@ -11,6 +11,7 @@ from references import (
     delete_reference,
     get_a_reference,
     get_all_references,
+    search_references,
     update_a_reference,
 )
 
@@ -62,8 +63,11 @@ def input_valid(data, reference_id=None):
 
 @app.route("/")
 def index():
-    references = get_all_references()
-    return render_template("index.html", references=references, count=len(references))
+    search = request.args.get("q", "").strip()
+    references = search_references(search) if search else get_all_references()
+    return render_template(
+        "index.html", references=references, count=len(references), search=search
+    )
 
 
 @app.route("/new-reference")
