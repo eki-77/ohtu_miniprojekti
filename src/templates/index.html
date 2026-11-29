@@ -1,37 +1,26 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-    <title>Miniproject</title>
-</head>
-
-<body>
-
-    <h1>Miniproject</h1>
+{% extends "layout.html" %} {% block title %}Miniprojekti{% endblock %}
+{% block body %}
 
     {% for message in get_flashed_messages() %}
-        <p> {{message}} </p>
+        <p class="centered-green"> {{message}} </p>
     {% endfor %}
 
-    <p>
-        <a href="/new-reference">Create a new book reference</a> <br>
-        <a href="/new-article-reference">Create a new article reference</a> <br>
-    </p>
+    <p class="center">Current references count: {{count}}.</p>
 
-    <p>
-        Current references count: {{count}}. Click the reference to edit. <br> 
-    </p>
+    <a href="/new-reference" class="no-link-dark center">✚ Add a new book reference</a>
+    <a href="/new-article-reference" class="no-link-dark center">✚ Add a new article reference</a>
 
-    <p>
-        <a href="/bibtex_page">Generate a BibTeX file</a> <br>
-    </p>
+    <a href="/bibtex_page" class="no-link-dark center smaller"><span aria-hidden="true">⬇︎ </span><span>Generate a BibTeX file</span></a>
 
+    <p class="center gray">Click on the reference to edit it.</p>
+
+    <div class="centered">
     <p>
     {% for reference in references %}
         <form action="/delete-reference/{{ reference.id }}" method="POST" style="display:inline">
-        <button type="submit"
+        <button class="button" type="submit"
                 onclick="return confirm('Delete this reference?')">
-                X
+                ❌
             </button>
         </form>
 
@@ -60,7 +49,6 @@
         <br>
     {% endfor %}
     </p>
+    </div>
+{% endblock %}
 
-</body>
-
-</html>
