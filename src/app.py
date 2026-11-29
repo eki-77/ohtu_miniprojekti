@@ -1,6 +1,8 @@
 from datetime import datetime
 
-from flask import Flask, abort, flash, redirect, render_template, request
+from flask import Flask, abort, flash, redirect, render_template, request, Response
+
+from bibtex import generate_text
 
 from config import SECRET_KEY, TEST_ENV
 from db_helper import reset_db
@@ -66,11 +68,11 @@ def index():
 
 @app.route("/new-reference")
 def new_reference():
-    return render_template("new_reference.html")
+    return render_template("new_reference.html", values={})
 
 @app.route("/new-article-reference")
 def new_article_reference():
-    return render_template("new_article_reference.html")
+    return render_template("new_article_reference.html", values={})
 
 @app.route("/create-reference", methods=["POST"])
 def create_reference():
@@ -78,7 +80,8 @@ def create_reference():
 
     if data["type"].strip() == "book":
         if not input_valid(data):
-            return redirect("/new-reference")
+            return render_template("new_reference.html", values=data)
+
         add_reference(
             data["key"].strip(),
             "book",
@@ -87,9 +90,11 @@ def create_reference():
             data["author"].strip(),
             data.get("publisher", "").strip() or None,
         )
+
     elif data["type"].strip() == "article":
         if not input_valid(data):
-            return redirect("/new-article-reference")
+            return render_template("new_article_reference.html", values=data)
+
         add_reference(
             data["key"].strip(),
             "article",
@@ -119,7 +124,21 @@ def edit_reference(reference_id):
 
     data = request.form
     if not input_valid(data, reference_id):
-        return redirect(f"/edit/{reference_id}")
+        form_reference = dict(reference)
+        form_reference.update(
+            {
+                "citation_key": data.get("key", ""),
+                "cite_type": data.get("type", reference["cite_type"]),
+                "title": data.get("title", ""),
+                "author": data.get("author", ""),
+                "year": data.get("year", ""),
+                "publisher": data.get("publisher", ""),
+                "journal": data.get("journal", ""),
+                "volume": data.get("volume", ""),
+                "number": data.get("number", ""),
+            }
+        )
+        return render_template(edit_page, reference=form_reference)
 
     citation_key = data["key"].strip()
     cite_type = data["type"].strip()
@@ -141,6 +160,19 @@ def edit_reference(reference_id):
 def delete_reference_route(reference_id):
     delete_reference(reference_id)
     return redirect("/")
+
+@app.route("/bibtex_page")
+def bibtex_page():
+    references = get_all_references()
+    return render_template("bibtex_file.html", references=references)
+
+@app.route("/download-bibtex")
+def download_bibtex():
+    references = get_all_references()
+    bibtex_text = generate_text(references)
+
+    return Response(bibtex_text, mimetype="application/x-bibtex",
+                    headers={"Content-Disposition": 'attachment; filename="references.bib"'})
 
 
 if TEST_ENV:
