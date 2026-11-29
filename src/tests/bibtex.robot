@@ -31,7 +31,7 @@ Download Button Works
     Create Reference  download-book  Download Book  Download Book Author  2021  Download Publisher
     Create Article Reference  download-article  Download Article  Download Article Author  2023  Download Journal  4  2
     Go To Starting Page
-    Click  text="⬇︎ Generate a BibTeX file"
+    Click  text="Generate a BibTeX file"
 
     ${download_promise}=  Promise To Wait For Download  download_timeout=10s
     Click  text="Download .bib file"
