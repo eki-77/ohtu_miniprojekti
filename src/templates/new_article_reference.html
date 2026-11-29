@@ -1,34 +1,35 @@
 {% extends "layout.html" %} {% block title %}New article reference{% endblock %}
 {% block body %}
-    <h2>Create a new article reference</h2>
+    <h2 class="center">Create a new article reference</h2>
 
     {% for message in get_flashed_messages() %}
-        <p>{{ message }}</p>
+        <p class="centered-red">{{ message }}</p>
     {% endfor %}
-
+    <div class="centered">
     <form action="/create-reference" method="post">
         <input type="hidden" id="type" name="type" value="article" />
-        <label for="key">Citation key:</label>
+        <label for="key">Citation key:</label> <br />
         <input type="text" id="key" name="key" required />
         <br />
-        <label for="title">Title:</label>
+        <label for="title">Title:</label> <br />
         <input type="text" id="title" name="title" maxlength="200" required />
         <br />
-        <label for="author">Author:</label>
+        <label for="author">Author:</label> <br />
         <input type="text" id="author" name="author" required />
         <br />
-        <label for="journal">Journal:</label>
+        <label for="journal">Journal:</label> <br />
         <input type="text" id="journal" name="journal" required />
         <br />
-        <label for="year">Year:</label>
+        <label for="year">Year:</label> <br />
         <input type="number" id="year" name="year" maxlength="4" required />
         <br />
-        <label for="volume">Volume:</label>
+        <label for="volume">Volume:</label> <br />
         <input type="text" id="volume" name="volume" />
         <br />
-        <label for="number">Number:</label>
+        <label for="number">Number:</label> <br />
         <input type="text" id="number" name="number" />
         <br />
         <button type="submit">Create</button>
     </form>
+    </div>
 {% endblock %}

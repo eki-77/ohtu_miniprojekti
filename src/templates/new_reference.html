@@ -1,6 +1,6 @@
 {% extends "layout.html" %} {% block title %}New reference{% endblock %}
 {% block body %}
-    <h2 class="center">Create a new reference</h2>
+    <h2 class="center">Create a new book reference</h2>
 
     {% for message in get_flashed_messages() %}
         <p class="centered-red">{{ message }}</p>
@@ -8,7 +8,7 @@
     <div class="centered">
     <form action="/create-reference" method="post">
         <input type="hidden" id="type" name="type" value="book" />
-        <label for="key">Citation key:</label>
+        <label for="key">Citation key:</label> <br />
         <input type="text" id="key" name="key" required />
         <br />
         <label for="title">Title:</label> <br />

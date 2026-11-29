@@ -1,17 +1,10 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %} {% block title %}Edit reference{% endblock %}
+{% block body %}
 
-<head>
-    <title>
-        Editing article reference #
-    </title>
-</head>
-
-<body>
-    <main>
+        <h2 class="center">Edit an article reference</h2>
 
         {% for message in get_flashed_messages() %}
-            <p> {{message}} </p>
+            <p class="centered-red"> {{message}} </p>
         {% endfor %}
 
         <form action="/edit/{{reference.id}}" method="post">
@@ -49,7 +42,4 @@
             <button type="submit">Proceed with changes</button>
 
         </form>
-    </main>
-</body>
-
-</html>
+{% endblock %}
