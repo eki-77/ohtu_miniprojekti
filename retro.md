@@ -19,6 +19,7 @@ Tiimin valitsemat konkreettiset parannuskohteet Sprinttiin 2:
 
 Toisen sprintin retrospektiivi.
 Miten viime kerran parannuskohteet sujuivat:
+
 "Scrum tapaaminen pidettäisiin asiakastapaamisen jälkeen (maanantaina)"
 - Scrum tapaaminen pidettiin asiakastapaamisen jälkeen onnistuneesti ja saatiin taskit jaettua viikkoa varten.
 
