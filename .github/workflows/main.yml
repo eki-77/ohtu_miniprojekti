@@ -25,3 +25,7 @@ jobs:
         run: bash run_robot_tests.sh
       - name: Run unittests with coverage
         run: uv run coverage run -m pytest src
+      - name: Upload report to codecov
+        uses: codecov/codecov-action@v5
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
