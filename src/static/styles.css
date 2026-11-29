@@ -17,7 +17,17 @@
   margin-top: 20px;
   background: white;
   border-radius: 8px;
-  box-shadow: 0 0 14px rgba(50, 53, 245, 0.1);
+  box-shadow: 0 0 14px rgba(50, 53, 245, 0.541);
+}
+
+.centered-red {
+  width: 350px;
+  margin: 0 auto;   /* centers horizontally */
+  padding: 15px;
+  margin-top: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 0 14px rgba(223, 26, 43, 0.418);
 }
 
 .button {
