@@ -10,11 +10,9 @@
         <div class="centered">
         <form action="/edit/{{reference.id}}" method="post">
 
-            <label for="key">Citation key:</label> <br />
-            <textarea type="text" id="key" name="key" rows="1" required>{{reference.citation_key}}</textarea>
             <input type="hidden" id="type" name="type" value="{{reference.cite_type}}">
 
-            <label for="key">Citation key:</label>
+            <label for="key">Citation key:</label> <br />
             <textarea type="text" id="key" name="key" rows="1" required>{{reference.citation_key}}</textarea>
             <br />
 

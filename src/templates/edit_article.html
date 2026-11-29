@@ -6,40 +6,41 @@
         {% for message in get_flashed_messages() %}
             <p class="centered-red"> {{message}} </p>
         {% endfor %}
-
+        <div class="centered">
         <form action="/edit/{{reference.id}}" method="post">
 
             <input type="hidden" id="type" name="type" value="{{reference.cite_type}}">
 
-            <label for="key">Citation key:</label>
+            <label for="key">Citation key:</label> <br />
             <textarea type="text" id="key" name="key" rows="1" required>{{reference.citation_key}}</textarea>
             <br />
 
-            <label for="title">Title:</label>
+            <label for="title">Title:</label> <br />
             <textarea type="text" id="title" name="title" rows="2" required>{{reference.title}}</textarea>
             <br />
 
-            <label for="author">Author:</label>
+            <label for="author">Author:</label> <br />
             <textarea type="text" id="author" name="author" rows="2" required>{{reference.author}}</textarea>
             <br />
 
-            <label for="journal">Journal:</label>
+            <label for="journal">Journal:</label> <br />
             <textarea type="text" id="journal" name="journal" rows="2" required>{{reference.journal}}</textarea>
             <br />
 
-            <label for="year">Year:</label>
+            <label for="year">Year:</label> <br />
             <input type="number" id="year" name="year" value="{{ reference.year }}" rows="1" required>
             <br />
 
-            <label for="volume">Volume:</label>
+            <label for="volume">Volume:</label> <br />
             <textarea type="text" id="volume" name="volume" rows="1" >{{reference.volume}}</textarea>
             <br />
 
-            <label for="number">Number:</label>
+            <label for="number">Number:</label> <br />
             <textarea type="text" id="number" name="number" rows="1">{{reference.number}}</textarea>
             <br />
 
             <p><button type="submit">Proceed with changes</button></p>
 
         </form>
+        </div>
 {% endblock %}
