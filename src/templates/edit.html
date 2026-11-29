@@ -1,45 +1,37 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %} {% block title %}Edit reference{% endblock %}
+{% block body %}
 
-<head>
-    <title>
-        Editing reference #
-    </title>
-</head>
-
-<body>
-    <main>
+        <h2 class="center">Edit a reference</h2>
 
         {% for message in get_flashed_messages() %}
             <p> {{message}} </p>
         {% endfor %}
 
+        <div class="center">
         <form action="/edit/{{reference.id}}" method="post">
 
-            <label for="key">Citation key:</label>
-            <textarea type="text" id="key" name="key" required>{{reference.citation_key}}</textarea>
+            <label for="key">Citation key:</label> <br />
+            <textarea type="text" id="key" name="key" rows="1" required>{{reference.citation_key}}</textarea>
             <br />
 
-            <label for="title">Title:</label>
-            <textarea type="text" id="title" name="title" required>{{reference.title}}</textarea>
+            <label for="title">Title:</label> <br />
+            <textarea type="text" id="title" name="title" rows="2" required>{{reference.title}}</textarea>
             <br />
 
-            <label for="author">Author:</label>
-            <textarea type="text" id="author" name="author" required>{{reference.author}}</textarea>
+            <label for="author">Author:</label> <br />
+            <textarea type="text" id="author" name="author" rows="2" required>{{reference.author}}</textarea>
             <br />
 
-            <label for="publisher">Publisher:</label>
-            <textarea type="text" id="publisher" name="publisher">{{reference.publisher}}</textarea>
+            <label for="publisher">Publisher:</label> <br />
+            <textarea type="text" id="publisher" name="publisher" rows="2">{{reference.publisher}}</textarea>
             <br />
 
-            <label for="year">Year:</label>
-            <input type="number" id="year" name="year" value="{{ reference.year }}" required>
+            <label for="year">Year:</label> <br />
+            <input type="number" id="year" name="year" rows="1" value="{{ reference.year }}" required>
             <br />
 
-            <button type="submit">Proceed with changes</button>
+            <button type="submit">Proceed with changes</button> <br />
 
         </form>
-    </main>
-</body>
-
-</html>
+        </div>
+{% endblock %}

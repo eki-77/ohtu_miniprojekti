@@ -1,15 +1,5 @@
-<!DOCTYPE html>
-<html>
-
-<head>
-    <title>Miniproject</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
-</head>
-
-<body>
-    <div class="header">
-    <h1>Miniproject</h1>
-    </div>
+{% extends "layout.html" %} {% block title %}Miniprojekti{% endblock %}
+{% block body %}
 
     {% for message in get_flashed_messages() %}
         <p> {{message}} </p>
@@ -41,6 +31,5 @@
     {% endfor %}
     </p>
     </div>
-</body>
+{% endblock %}
 
-</html>
