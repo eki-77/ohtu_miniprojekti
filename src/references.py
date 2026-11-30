@@ -60,11 +60,25 @@ def get_all_references(order_by="year"):
         LEFT JOIN reference_authors ra
             ON r.id = ra.reference_id AND ra.position = 1
         LEFT JOIN authors a
-            ON ra.author_id = a.id    
+            ON ra.author_id = a.id
         WHERE r.status = 1
         ORDER BY {order}
     """
     return db.query(sql)
+
+
+def search_references(title):
+    sql = """
+        SELECT r.*, a.name AS author
+        FROM all_references r
+        LEFT JOIN reference_authors ra
+            ON r.id = ra.reference_id AND ra.position = 1
+        LEFT JOIN authors a
+            ON ra.author_id = a.id
+        WHERE r.status = 1 AND r.title LIKE ?
+        ORDER BY r.year DESC
+    """
+    return db.query(sql, [f"%{title}%"])
 
 # call get_all_references() for year order
 # call get_all_references("author") for autho order
