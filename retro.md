@@ -47,3 +47,33 @@ Pidetään samat parannuskohteet kuin ensimmäisessä sprintissä, jotta voidaan
 - Scrum tapaaminen pidettäisiin asiakastapaamisen jälkeen (maanantaina)
 - Jokainen päivittää omaa edistymistä tekstiviestillä ainakin kerran viikossa
 - Pull requestit tarkistaa joku, joka ei kirjoittanut koodia
+
+Kolmannen sprintin retrospektiivi.
+Miten viime kerran parannuskohteet sujuivat:
+"Scrum tapaaminen pidettäisiin asiakastapaamisen jälkeen (maanantaina)"
+- Scrum tapaaminen pidettiin asiakastapaamisen jälkeen onnistuneesti ja saatiin taskit jaettua viikkoa varten.
+- Emme kuitenkaan pidetty torstain scrum tapaamista, jolloin luotettiin tekstiviesteihin.
+
+"Jokainen päivittää omaa edistymistä tekstiviestillä ainakin kerran viikossa"
+- Parannuskohde toteutui ihan ok. Enemmän aktiivisuutta oli enemmän alkuviikossa.
+
+"Pull requestit tarkistaa joku, joka ei kirjoittanut koodia"
+- Parannuskohde toteutui hyvin.
+
+Mitä sujui hyvin:
+- Taskit tuli jaettua nopeasti ja hyvin
+- Saatiin paljon tehtyä
+- Saatiin jokainen story sprintille tehtyä
+
+Mitä voisi parantaa:
+- Pull requestien järjestystä pitäisi mietti tarkemmin
+- Pull requestien hyväksymisen odotusaikaa pitäisi vähentää
+  
+Mitä täytyisi lopettaa:
+- Tiimi ei keksinyt mitään, mikä täytyisi lopettaa
+
+Tiimin valitsemat konkreettiset parannuskohteet Sprinttiin 4:
+
+- Tarkistetaan pull requestit nopeammin
+- Jokainen päivittää edistymistä ja kertoo kun on tehnyt pull requestin
+- Pidetään tapaaminen torstaina (enemmän kommunikaatiota)
