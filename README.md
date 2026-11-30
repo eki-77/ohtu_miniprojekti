@@ -33,6 +33,10 @@ uv run python src/index.py
 
 - [Product and sprint backlogs](https://github.com/users/eki-77/projects/1/views/1)
 
+## Test coverage
+
+- [Coverage report](https://app.codecov.io/gh/eki-77/ohtu_miniprojekti)
+
 ## Other
 
 - [Ryhmän pelisäännöt](https://github.com/eki-77/ohtu_miniprojekti/blob/main/pelisaannot.md)
