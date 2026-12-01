@@ -1,5 +1,23 @@
-{% extends "layout.html" %} {% block title %}Miniprojekti{% endblock %}
-{% block body %}
+<!-- if silly true: css link = silly stuyle -->
+<!-- else link style.css -->
+
+<head>
+    <title>Miniprojekti</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <!-- <link rel="stylesheet" href="/static/styles.css"> -->
+</head>
+
+<body>
+
+<header class="header">Miniprojekti</header>
+
+<br>
+
+<form action="">
+<button type="button">get silly with it</button> <!-- sets value to true -->
+</form>
+
+
 
     {% for message in get_flashed_messages() %}
         <p class="centered-green"> {{message}} </p>
@@ -65,4 +83,4 @@
     {% endfor %}
     </p>
     </div>
-{% endblock %}
+</body>
