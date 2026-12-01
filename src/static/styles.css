@@ -83,3 +83,12 @@
 body {
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.ref {
+  text-decoration :none;
+  color: black;
+}
+
+.ref:hover {
+  color: rgb(33, 107, 205);
+}

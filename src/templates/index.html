@@ -30,7 +30,7 @@
     {% endif %}
     {% for reference in references %}
         <center>
-        <a href="/edit/{{reference.id}}" style="text-decoration:none;color:black" >
+        <a href="/edit/{{reference.id}}" class ="ref">
         {{reference.author}}. <em>{{reference.title}}</em>.
 
         {% if reference.cite_type == "book" %}
