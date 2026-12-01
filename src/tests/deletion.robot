@@ -39,4 +39,4 @@ Delete Reference
     [Arguments]  ${title}  ${confirmation}
     Go To Starting Page
     Handle Future Dialogs  ${confirmation}
-    Click  xpath=//a[contains(., "${title}")]/preceding-sibling::form[1]//button
+    Click  xpath=//a[contains(., "${title}")]/following-sibling::form[1]//button
