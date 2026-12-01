@@ -29,13 +29,7 @@
         No references match your search.
     {% endif %}
     {% for reference in references %}
-        <form action="/delete-reference/{{ reference.id }}" method="POST" style="display:inline">
-        <button class="button" type="submit"
-                onclick="return confirm('Delete this reference?')">
-                ❌
-            </button>
-        </form>
-
+        <center>
         <a href="/edit/{{reference.id}}" style="text-decoration:none;color:black" >
         {{reference.author}}. <em>{{reference.title}}</em>.
 
@@ -58,7 +52,16 @@
 
         {% endif %}
         </a>
+
+        <form action="/delete-reference/{{ reference.id }}" method="POST" style="display:inline">
+        <button class="button" type="submit"
+                onclick="return confirm('Delete this reference?')">
+                ❌
+            </button>
+        </form>
+        </center>
         <br>
+
     {% endfor %}
     </p>
     </div>
