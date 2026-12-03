@@ -1,0 +1,17 @@
+{% extends "layout.html" %}
+{% block title %}BibTeX Preview{% endblock %}
+{% block body %}
+    <h2 class="center">BibTeX preview</h2>
+    {% if references %}
+        <pre class="centered">{{ bibtex_text }}</pre>
+    {% else %}
+        <p class="center">No references selected.</p>
+    {% endif %}
+    <form class="bibtex-download" action="{{ url_for('download_bibtex') }}" method="post">
+        {% for reference in references %}
+            <input type="hidden" name="reference_ids" value="{{ reference.id }}">
+        {% endfor %}
+        <button class="bibtex-download-button" type="submit">Download .bib file</button>
+    </form>
+    <p class="center bibtex-back-link"><a href="{{ url_for('bibtex_page') }}">Back to reference selection</a></p>
+{% endblock %}

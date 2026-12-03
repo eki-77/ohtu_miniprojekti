@@ -170,9 +170,29 @@ def bibtex_page():
     references = get_all_references()
     return render_template("bibtex_file.html", references=references)
 
-@app.route("/download-bibtex")
-def download_bibtex():
+
+def get_selected_references():
     references = get_all_references()
+    if request.method == "GET":
+        return references
+
+    selected_ids = set(request.form.getlist("reference_ids"))
+    return [reference for reference in references if str(reference["id"]) in selected_ids]
+
+
+@app.route("/preview_bibtex", methods=["GET", "POST"])
+def preview_bibtex():
+    references = get_selected_references()
+    return render_template(
+        "bibtex_preview.html",
+        references=references,
+        bibtex_text=generate_text(references),
+    )
+
+
+@app.route("/download-bibtex", methods=["GET", "POST"])
+def download_bibtex():
+    references = get_selected_references()
     bibtex_text = generate_text(references)
 
     return Response(bibtex_text, mimetype="application/x-bibtex",
