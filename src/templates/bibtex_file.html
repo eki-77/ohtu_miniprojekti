@@ -1,48 +1,67 @@
-<!DOCTYPE html>
-<html>
+{% extends "layout.html" %}
+{% block title %}Generate BibTeX{% endblock %}
+{% block body %}
+    <h2 class="center">Select references to include</h2>
 
-    <a href="{{ url_for('download_bibtex') }}">Download .bib file</a>
-
-    {% for reference in references %}
-
-    {% if reference.cite_type == "book" %}
-
-        <p>
-            @book&#123;{{reference.citation_key}},<br>
-            &emsp;author = &#123;{{reference.author}}&#125;,<br>
-            &emsp;title = &#123;{{reference.title}}&#125;,<br>
-
-            {% if reference.publisher and reference.publisher != "None" %}
-            &emsp;publisher = &#123;{{reference.publisher}}&#125;,<br>
-            {% endif %}
-
-            &emsp;year = &#123;{{reference.year}}&#125;<br>
-            &#125;<br>
+    <form method="post">
+        <p class="center">
+            <input type="checkbox" id="selectAllCheckboxes" checked>
+            <label for="selectAllCheckboxes">Select all</label>
         </p>
 
-    {% elif reference.cite_type == "article" %}
+        {% for reference in references %}
+            <div class="center">
+                <input type="checkbox" id="reference-{{ reference.id }}"
+                       name="reference_ids" value="{{ reference.id }}"
+                       class="reference-checkbox" checked>
+                <a href="{{ url_for('edit_reference', reference_id=reference.id) }}" class="ref">
+                    {{ reference.author }}. <em>{{ reference.title }}</em>.
+                    {% if reference.cite_type == "book" %}
+                        {% if reference.publisher and reference.publisher != "None" %}
+                            {{ reference.publisher }},
+                        {% endif %}
+                        {{ reference.year }}
+                    {% elif reference.cite_type == "article" %}
+                        {{ reference.journal }},
+                        {% if reference.volume and reference.volume != "None" %}
+                            {{ reference.volume }}
+                        {% endif %}
+                        {% if reference.number and reference.number != "None" %}
+                            ({{ reference.number }}),
+                        {% endif %}
+                        {{ reference.year }}
+                    {% endif %}
+                </a>
+            </div>
+            <br>
+        {% else %}
+            <p class="center">No references have been added yet.</p>
+        {% endfor %}
 
-        <p>
-            @article&#123;{{reference.citation_key}},<br>
-            &emsp;author = &#123;{{reference.author}}&#125;,<br>
-            &emsp;title = &#123;{{reference.title}}&#125;,<br>
-            &emsp;journal = &#123;{{reference.journal}}&#125;,<br>
-            &emsp;year = &#123;{{reference.year}}&#125;
+        <div class="center">
+            <button type="submit" formaction="{{ url_for('preview_bibtex') }}">
+                Preview selected references
+            </button>
+            <button type="submit" formaction="{{ url_for('download_bibtex') }}">
+                Download .bib file
+            </button>
+        </div>
+    </form>
 
-            {% if reference.volume and reference.volume != "None" %}
-            ,<br>
-            &emsp;volume = &#123;{{reference.volume}}&#125;,<br>
-            {% endif %}
+    <script>
+        const selectAll = document.getElementById("selectAllCheckboxes");
+        const referenceCheckboxes = document.querySelectorAll(".reference-checkbox");
 
-            {% if reference.number and reference.number != "None" %}
-            &emsp;number = &#123;{{reference.number}}&#125;
-            {% endif %}
+        selectAll.addEventListener("change", () => {
+            referenceCheckboxes.forEach((checkbox) => {
+                checkbox.checked = selectAll.checked;
+            });
+        });
 
-            <br>&#125;<br>
-        </p>
-
-    {% endif %}    
-
-    {% endfor %}
-
-</html>
+        referenceCheckboxes.forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+                selectAll.checked = [...referenceCheckboxes].every((item) => item.checked);
+            });
+        });
+    </script>
+{% endblock %}
