@@ -19,6 +19,21 @@ Search Without Matches Shows A Message
     Should Not Contain  ${page}  Book 1
     Should Not Contain  ${page}  Article 1
 
+Year Slider Filters References By Year
+    Go To  ${HOME_URL}?year_from=2026&year_to=2026
+    ${page}=  Get Text  body
+    Should Contain  ${page}  Book 1
+    Should Not Contain  ${page}  Article 1
+    Should Contain  ${page}  Current references count: 1
+
+Moving The Year Slider Updates The List
+    Fill Text  id=year-to  2025
+    Get Url  *=  year_to=2025
+    ${page}=  Get Text  body
+    Should Contain  ${page}  Article 1
+    Should Not Contain  ${page}  Book 1
+    Should Contain  ${page}  Current references count: 1
+
 *** Keywords ***
 Create Searchable References
     Reset Database
