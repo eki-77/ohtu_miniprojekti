@@ -5,6 +5,7 @@ from flask import Flask, Response, abort, flash, redirect, render_template, requ
 from bibtex import generate_text
 from config import SECRET_KEY, TEST_ENV
 from db_helper import reset_db
+from doi import get_metadata
 from references import (
     add_reference,
     delete_reference,
@@ -111,6 +112,12 @@ def new_reference():
 @app.route("/new-article-reference")
 def new_article_reference():
     return render_template("new_article_reference.html", values={})
+
+@app.route("/fetch-doi", methods=["POST"])
+def fetch_doi():
+    doi = request.form
+    data = get_metadata(doi["doi"])
+    return render_template("new_article_reference.html", values=data)
 
 
 @app.route("/create-reference", methods=["POST"])

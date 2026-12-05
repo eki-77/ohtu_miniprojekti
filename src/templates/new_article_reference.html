@@ -6,6 +6,14 @@
         <p class="centered-red">{{ message }}</p>
     {% endfor %}
     <div class="centered">
+    <form action="/fetch-doi" method="post">
+        <label for="doi">DOI:</label> <br />
+        <input type="text" id="doi" name="doi" maxlength="200" required />
+        <br />
+        <p><button type="submit">Fetch article metadata with DOI</button></p>
+    </form>
+    </div>
+    <div class="centered">
     <form action="/create-reference" method="post">
         <input type="hidden" id="type" name="type" value="article" />
         <label for="key">Citation key:</label> <br />
