@@ -1,3 +1,4 @@
+from requests import RequestException
 from datetime import datetime
 
 from flask import Flask, Response, abort, flash, redirect, render_template, request
@@ -116,7 +117,13 @@ def new_article_reference():
 @app.route("/fetch-doi", methods=["POST"])
 def fetch_doi():
     doi = request.form
-    data = get_metadata(doi["doi"])
+    data = {}
+    try:
+        data = get_metadata(doi["doi"])
+    except RequestException:
+        flash("Could not retrieve article metadata for that DOI.")
+    except (KeyError, IndexError, TypeError, ValueError):
+        flash("The DOI response did not contain usable article metadata.")
     return render_template("new_article_reference.html", values=data)
 
 
