@@ -14,6 +14,12 @@ Creating An Article Reference Succeeds
     Reference Should Be Created
     Article Reference Should Be Listed  Example Author  Example Publication  Example Journal  2026  Example Volume  Example Number
 
+Fetching Article Metadata By DOI Prefills The Article Form
+    Go To New Article Reference Page
+    Fill Text  id=doi  10.1163/15685241-20251582
+    Click  text="Fetch article metadata with DOI"
+    Article Metadata Fields Should Be Populated
+
 Invalid Article Reference Retains Entered Values
     Go To New Article Reference Page
     Fill In Article Reference Form  retained-article  Article With Invalid Year  Article Author  3000  Article Journal  Article Volume  Article Number
@@ -93,3 +99,9 @@ Form Field Should Have Value
     [Arguments]  ${field}  ${expected}
     ${value}=  Get Attribute  id=${field}  value
     Should Be Equal  ${value}  ${expected}
+
+Article Metadata Fields Should Be Populated
+    FOR  ${field}  IN  title  author  journal  year
+        ${value}=  Get Attribute  id=${field}  value
+        Should Not Be Empty  ${value}
+    END

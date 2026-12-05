@@ -1,10 +1,11 @@
 from datetime import datetime
-
+from requests import RequestException
 from flask import Flask, Response, abort, flash, redirect, render_template, request
 
 from bibtex import generate_text
 from config import SECRET_KEY, TEST_ENV
 from db_helper import reset_db
+from doi import get_metadata
 from references import (
     add_reference,
     delete_reference,
@@ -111,6 +112,18 @@ def new_reference():
 @app.route("/new-article-reference")
 def new_article_reference():
     return render_template("new_article_reference.html", values={})
+
+@app.route("/fetch-doi", methods=["POST"])
+def fetch_doi():
+    doi = request.form
+    data = {}
+    try:
+        data = get_metadata(doi["doi"])
+    except RequestException:
+        flash("Could not retrieve article metadata for that DOI.")
+    except (KeyError, IndexError, TypeError, ValueError):
+        flash("The DOI response did not contain usable article metadata.")
+    return render_template("new_article_reference.html", values=data)
 
 
 @app.route("/create-reference", methods=["POST"])
