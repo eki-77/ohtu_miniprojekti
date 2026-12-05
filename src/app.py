@@ -1,6 +1,5 @@
-from requests import RequestException
 from datetime import datetime
-
+from requests import RequestException
 from flask import Flask, Response, abort, flash, redirect, render_template, request
 
 from bibtex import generate_text
