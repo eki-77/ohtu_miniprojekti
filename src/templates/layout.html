@@ -16,6 +16,90 @@
             <button type="button" class="silly-button" aria-controls="video-popup-1 video-popup-2" aria-expanded="false">get silly with it</button>
         </header>
         {% block body %}{% endblock %}
+        <section class="video-popup" id="video-popup-1" role="dialog" aria-label="silly 1" hidden>
+            <div class="video-popup-titlebar">
+                <span>silly 1</span>
+                <button type="button" class="video-popup-close" aria-label="Close video">&times;</button>
+            </div>
+            <div class="video-popup-content" data-video-id="eRXE8Aebp7s"></div>
+        </section>
+        <section class="video-popup video-popup-second" id="video-popup-2" role="dialog" aria-label="silly 2" hidden>
+            <div class="video-popup-titlebar">
+                <span>silly 2</span>
+                <button type="button" class="video-popup-close" aria-label="Close video">&times;</button>
+            </div>
+            <div class="video-popup-content" data-video-id="J9dvPQuHz-I"></div>
+        </section>
+        <script>
+            const videoButton = document.querySelector(".silly-button");
+            const videoPopups = document.querySelectorAll(".video-popup");
 
+            function syncVideoButton() {
+                videoButton.setAttribute("aria-expanded", String(
+                    Array.from(videoPopups).some((popup) => !popup.hidden)
+                ));
+            }
+
+            function openVideoPopup(videoPopup) {
+                const videoContent = videoPopup.querySelector(".video-popup-content");
+                videoPopup.hidden = false;
+                const iframe = document.createElement("iframe");
+                iframe.src = `https://www.youtube-nocookie.com/embed/${videoContent.dataset.videoId}?autoplay=1&rel=0`;
+                iframe.title = videoPopup.getAttribute("aria-label");
+                iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                iframe.allowFullscreen = true;
+                videoContent.replaceChildren(iframe);
+            }
+
+            function closeVideoPopup(videoPopup) {
+                videoPopup.hidden = true;
+                videoPopup.querySelector(".video-popup-content").replaceChildren();
+                syncVideoButton();
+            }
+
+            videoButton.addEventListener("click", () => {
+                const areAllOpen = Array.from(videoPopups).every((popup) => !popup.hidden);
+                if (areAllOpen) {
+                    videoPopups.forEach(closeVideoPopup);
+                    videoButton.focus();
+                    return;
+                }
+                videoPopups.forEach(openVideoPopup);
+                syncVideoButton();
+            });
+
+            videoPopups.forEach((videoPopup) => {
+                const videoTitlebar = videoPopup.querySelector(".video-popup-titlebar");
+                videoPopup.querySelector(".video-popup-close").addEventListener("click", () => {
+                    closeVideoPopup(videoPopup);
+                    videoButton.focus();
+                });
+                videoTitlebar.addEventListener("pointerdown", (event) => {
+                    if (event.target.closest(".video-popup-close")) return;
+                    const bounds = videoPopup.getBoundingClientRect();
+                    videoPopup.dataset.dragOffsetX = event.clientX - bounds.left;
+                    videoPopup.dataset.dragOffsetY = event.clientY - bounds.top;
+                    videoTitlebar.setPointerCapture(event.pointerId);
+                });
+                videoTitlebar.addEventListener("pointermove", (event) => {
+                    if (!videoTitlebar.hasPointerCapture(event.pointerId)) return;
+                    const maxLeft = Math.max(0, window.innerWidth - videoPopup.offsetWidth);
+                    const maxTop = Math.max(0, window.innerHeight - videoPopup.offsetHeight);
+                    videoPopup.style.left = `${Math.min(maxLeft, Math.max(0, event.clientX - Number(videoPopup.dataset.dragOffsetX)))}px`;
+                    videoPopup.style.top = `${Math.min(maxTop, Math.max(0, event.clientY - Number(videoPopup.dataset.dragOffsetY)))}px`;
+                    videoPopup.style.right = "auto";
+                    videoPopup.style.bottom = "auto";
+                });
+            });
+
+            document.addEventListener("keydown", (event) => {
+                if (event.key === "Escape") {
+                    const openPopups = Array.from(videoPopups).filter((popup) => !popup.hidden);
+                    if (!openPopups.length) return;
+                    openPopups.forEach(closeVideoPopup);
+                    videoButton.focus();
+                }
+            });
+        </script>
     </body>
 </html>
