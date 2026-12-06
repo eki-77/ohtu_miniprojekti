@@ -10,8 +10,8 @@ def add_reference(
     publisher=None,
     journal=None,
     volume=None,
-    number=None
-    ):
+    number=None,
+):
     author_id = add_or_get_author(author)
     if cite_type == "book":
         sql = """
@@ -67,21 +67,41 @@ def get_all_references(order_by="year"):
     return db.query(sql)
 
 
-def search_references(title):
-    sql = """
+def search_references(title="", year_from=None, year_to=None):
+    conditions = ["r.status = 1", "r.title LIKE ?"]
+    params = [f"%{title}%"]
+    if year_from is not None:
+        conditions.append("r.year >= ?")
+        params.append(year_from)
+    if year_to is not None:
+        conditions.append("r.year <= ?")
+        params.append(year_to)
+
+    sql = f"""
         SELECT r.*, a.name AS author
         FROM all_references r
         LEFT JOIN reference_authors ra
             ON r.id = ra.reference_id AND ra.position = 1
         LEFT JOIN authors a
             ON ra.author_id = a.id
-        WHERE r.status = 1 AND r.title LIKE ?
+        WHERE {" AND ".join(conditions)}
         ORDER BY r.year DESC
     """
-    return db.query(sql, [f"%{title}%"])
+    return db.query(sql, params)
+
+
+def get_oldest_and_smallest_year():
+    row = db.query(
+        "SELECT MIN(year) AS oldest, MAX(year) AS newest FROM all_references WHERE status = 1"
+    )[0]
+    if row["oldest"] is None:
+        return None
+    return row["oldest"], row["newest"]
+
 
 # call get_all_references() for year order
 # call get_all_references("author") for autho order
+
 
 def get_a_reference(reference_id):
     sql = """
@@ -98,8 +118,18 @@ def get_a_reference(reference_id):
     return rows[0] if rows else None
 
 
-def update_a_reference(reference_id, citation_key, cite_type, title,
-    year, author, publisher=None, journal=None, volume=None, number=None):
+def update_a_reference(
+    reference_id,
+    citation_key,
+    cite_type,
+    title,
+    year,
+    author,
+    publisher=None,
+    journal=None,
+    volume=None,
+    number=None,
+):
     if get_a_reference(reference_id) is None:
         return False
 
@@ -118,8 +148,19 @@ def update_a_reference(reference_id, citation_key, cite_type, title,
             SET citation_key = ?, cite_type = ?, title = ?, year = ?, journal = ?, volume = ?, number = ?
             WHERE id = ? AND status = 1
         """
-        db.execute(sql, [citation_key, cite_type, title, year,
-            journal, volume, number, reference_id])
+        db.execute(
+            sql,
+            [
+                citation_key,
+                cite_type,
+                title,
+                year,
+                journal,
+                volume,
+                number,
+                reference_id,
+            ],
+        )
 
     author_link = db.query(
         "SELECT 1 FROM reference_authors WHERE reference_id = ? AND position = 1",
@@ -141,10 +182,11 @@ def update_a_reference(reference_id, citation_key, cite_type, title,
 
     return reference_id
 
+
 def delete_reference(reference_id):
     # Author connected to the reference
     sql = """
-        SELECT author_id 
+        SELECT author_id
         FROM reference_authors
         WHERE reference_id = ?
         """

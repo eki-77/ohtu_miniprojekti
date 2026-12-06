@@ -24,19 +24,69 @@
 
     <a href="/bibtex_page" class="home-action no-link-dark generate-action">Generate a BibTeX file</a>
 
-    <form action="/" method="get" class="center search">
-        <input class="search-bar"type="search" id="search" name="q" value="{{ search }}"cplaceholder="Search">
-        <button type="submit" class="search-button" title="Search"></button>
-        {% if search %}
-            <a href="/" class="clear-button" title="Clear"></a>
-        {% endif %}
+    <form action="/" method="get" class="filters" id="filters">
+        <div class="center search">
+            <input class="search-bar" type="search" id="search" name="q" value="{{ search }}" placeholder="Search">
+            <button type="submit" class="search-button" title="Search">Search</button>
+            {% if filtered %}
+                <a href="/" class="clear-button" title="Clear"></a>
+            {% endif %}
+        </div>
+        {% set year_span = year_bounds[1] - year_bounds[0] %}
+        <div class="year-filter">
+            <output id="year-from-label" class="year-label">{{ year_from }}</output>
+            <div class="slider">
+                <input
+                    type="range"
+                    id="year-from"
+                    name="year_from"
+                    aria-label="Oldest year"
+                    min="{{ year_bounds[0] }}"
+                    max="{{ year_bounds[1] }}"
+                    value="{{ year_from }}"
+                    style="--start: {{ (year_from - year_bounds[0]) / year_span * 100 if year_span else 0 }}%; --stop: {{ (year_to - year_bounds[0]) / year_span * 100 if year_span else 100 }}%;"
+                />
+                <input
+                    type="range"
+                    id="year-to"
+                    name="year_to"
+                    aria-label="Newest year"
+                    min="{{ year_bounds[0] }}"
+                    max="{{ year_bounds[1] }}"
+                    value="{{ year_to }}"
+                />
+            </div>
+            <output id="year-to-label" class="year-label">{{ year_to }}</output>
+        </div>
     </form>
+
+    <script>
+        (() => {
+            const from = document.getElementById("year-from");
+            const to = document.getElementById("year-to");
+            if (!from || !to) return;
+            const percent = (input) =>
+                ((input.value - input.min) / (input.max - input.min)) * 100 + "%";
+
+            from.addEventListener("input", () => {
+                from.style.setProperty("--start", percent(from));
+                document.getElementById("year-from-label").value = from.value;
+            });
+            to.addEventListener("input", () => {
+                from.style.setProperty("--stop", percent(to));
+                document.getElementById("year-to-label").value = to.value;
+            });
+            for (const input of [from, to]) {
+                input.addEventListener("change", () => input.form.submit());
+            }
+        })();
+    </script>
 
     <p class="center gray">Click on the reference to edit it.</p>
 
     <div class="centered">
     <p>
-    {% if search and not references %}
+    {% if filtered and not references %}
         No references match your search.
     {% endif %}
     {% for reference in references %}
