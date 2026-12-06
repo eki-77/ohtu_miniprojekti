@@ -11,7 +11,7 @@
         {% for reference in references %}
             <input type="hidden" name="reference_ids" value="{{ reference.id }}">
         {% endfor %}
-        <button class="bibtex-download-button" type="submit">Download .bib file</button>
+        <button class="bibtex-download-button primary-button" type="submit">Download .bib file</button>
     </form>
-    <p class="center bibtex-back-link"><a href="{{ url_for('bibtex_page') }}">Back to reference selection</a></p>
+    <p class="center bibtex-back-link secondary-action"><a href="{{ url_for('bibtex_page') }}">Back to reference selection</a></p>
 {% endblock %}

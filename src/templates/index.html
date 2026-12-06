@@ -1,125 +1,127 @@
-{% extends "layout.html" %} {% block title %}Miniprojekti{% endblock %} {% block
-body %} {% for message in get_flashed_messages() %}
-<p class="centered-green">{{message}}</p>
-{% endfor %}
+{% extends "layout.html" %}
+{% block title %}Miniproject{% endblock %}
+{% block body %}
 
-<p class="center">Current references count: {{count}}.</p>
+<br>
 
-<a href="/new-reference" class="no-link-dark center"
-    >✚ Add a new book reference</a
->
-<a href="/new-article-reference" class="no-link-dark center"
-    >✚ Add a new article reference</a
->
 
-<p>
-    <a href="/bibtex_page" class="no-link-dark center smaller"
-        ><span aria-hidden="true">⬇︎ </span
-        ><span>Generate a BibTeX file</span></a
-    >
-</p>
 
-<form action="/" method="get" class="filters" id="filters">
-    <div class="center search">
-        <input
-            type="search"
-            id="search"
-            name="q"
-            value="{{ search }}"
-            placeholder="Search"
-        />
-        <button type="submit">Search</button>
-        {% if filtered %}
-        <a href="/" class="no-link-dark smaller">Clear</a>
-        {% endif %}
-    </div>
-    {% set year_span = year_bounds[1] - year_bounds[0] %}
-    <div class="year-filter">
-        <output id="year-from-label" class="year-label">{{ year_from }}</output>
-        <div class="slider">
-            <input
-                type="range"
-                id="year-from"
-                name="year_from"
-                aria-label="Oldest year"
-                min="{{ year_bounds[0] }}"
-                max="{{ year_bounds[1] }}"
-                value="{{ year_from }}"
-                style="--start: {{ (year_from - year_bounds[0]) / year_span * 100 if year_span else 0 }}%;
-                              --stop: {{ (year_to - year_bounds[0]) / year_span * 100 if year_span else 100 }}%;"
-            />
-            <input
-                type="range"
-                id="year-to"
-                name="year_to"
-                aria-label="Newest year"
-                min="{{ year_bounds[0] }}"
-                max="{{ year_bounds[1] }}"
-                value="{{ year_to }}"
-            />
+
+    {% for message in get_flashed_messages() %}
+        <p class="centered-green"> {{message}} </p>
+        <br>
+    {% endfor %}
+
+    <p class="center">Current references count: {{count}}</p>
+
+    <a href="/new-reference" class="home-action no-link-dark add-action">
+        Add a new book reference
+    </a>
+
+    <a href="/new-article-reference" class="home-action no-link-dark add-action">
+        Add a new article reference
+    </a>
+
+    <a href="/bibtex_page" class="home-action no-link-dark generate-action">Generate a BibTeX file</a>
+
+    <form action="/" method="get" class="filters" id="filters">
+        <div class="center search">
+            <input class="search-bar" type="search" id="search" name="q" value="{{ search }}" placeholder="Search">
+            <button type="submit" class="search-button" title="Search">Search</button>
+            {% if filtered %}
+                <a href="/" class="clear-button" title="Clear"></a>
+            {% endif %}
         </div>
-        <output id="year-to-label" class="year-label">{{ year_to }}</output>
-    </div>
-</form>
+        {% set year_span = year_bounds[1] - year_bounds[0] %}
+        <div class="year-filter">
+            <output id="year-from-label" class="year-label">{{ year_from }}</output>
+            <div class="slider">
+                <input
+                    type="range"
+                    id="year-from"
+                    name="year_from"
+                    aria-label="Oldest year"
+                    min="{{ year_bounds[0] }}"
+                    max="{{ year_bounds[1] }}"
+                    value="{{ year_from }}"
+                    style="--start: {{ (year_from - year_bounds[0]) / year_span * 100 if year_span else 0 }}%; --stop: {{ (year_to - year_bounds[0]) / year_span * 100 if year_span else 100 }}%;"
+                />
+                <input
+                    type="range"
+                    id="year-to"
+                    name="year_to"
+                    aria-label="Newest year"
+                    min="{{ year_bounds[0] }}"
+                    max="{{ year_bounds[1] }}"
+                    value="{{ year_to }}"
+                />
+            </div>
+            <output id="year-to-label" class="year-label">{{ year_to }}</output>
+        </div>
+    </form>
 
-<script>
-    (() => {
-        const from = document.getElementById("year-from");
-        const to = document.getElementById("year-to");
-        if (!from || !to) return;
-        const percent = (input) =>
-            ((input.value - input.min) / (input.max - input.min)) * 100 + "%";
+    <script>
+        (() => {
+            const from = document.getElementById("year-from");
+            const to = document.getElementById("year-to");
+            if (!from || !to) return;
+            const percent = (input) =>
+                ((input.value - input.min) / (input.max - input.min)) * 100 + "%";
 
-        from.addEventListener("input", () => {
-            from.style.setProperty("--start", percent(from));
-            document.getElementById("year-from-label").value = from.value;
-        });
-        to.addEventListener("input", () => {
-            from.style.setProperty("--stop", percent(to));
-            document.getElementById("year-to-label").value = to.value;
-        });
-        for (const input of [from, to]) {
-            input.addEventListener("change", () => input.form.submit());
-        }
-    })();
-</script>
+            from.addEventListener("input", () => {
+                from.style.setProperty("--start", percent(from));
+                document.getElementById("year-from-label").value = from.value;
+            });
+            to.addEventListener("input", () => {
+                from.style.setProperty("--stop", percent(to));
+                document.getElementById("year-to-label").value = to.value;
+            });
+            for (const input of [from, to]) {
+                input.addEventListener("change", () => input.form.submit());
+            }
+        })();
+    </script>
 
-<p class="center gray">Click on the reference to edit it.</p>
+    <p class="center gray">Click on the reference to edit it.</p>
 
-<div class="centered">
+    <div class="centered">
     <p>
-        {% if filtered and not references %} No references match your search. {%
-        endif %} {% for reference in references %}
+    {% if filtered and not references %}
+        No references match your search.
+    {% endif %}
+    {% for reference in references %}
         <center>
-            <a href="/edit/{{reference.id}}" class="ref">
-                {{reference.author}}. <em>{{reference.title}}</em>. {% if
-                reference.cite_type == "book" %} {% if reference.publisher and
-                reference.publisher != "None" %} {{ reference.publisher }}, {%
-                endif %} {{ reference.year }} {% elif reference.cite_type ==
-                "article" %} {{ reference.journal }}, {% if reference.volume and
-                reference.volume != "None" %} {{ reference.volume }}{% endif
-                %}{% if reference.number and reference.number != "None" %} ({{
-                reference.number }}),{% endif %} {{ reference.year }} {% endif
-                %}
-            </a>
+        <a href="/edit/{{reference.id}}" class ="ref">
+        {{reference.author}}. <em>{{reference.title}}</em>.
 
-            <form
-                action="/delete-reference/{{ reference.id }}"
-                method="POST"
-                style="display: inline"
-            >
-                <button
-                    class="button"
-                    type="submit"
-                    onclick="return confirm('Delete this reference?');"
-                >
-                    ❌
-                </button>
-            </form>
+        {% if reference.cite_type == "book" %}
+
+            {% if reference.publisher and reference.publisher != "None" %}
+                {{ reference.publisher }},
+            {% endif %}
+            {{ reference.year }}
+
+        {% elif reference.cite_type == "article" %}
+
+            {{ reference.journal }},
+
+            {% if reference.volume and reference.volume != "None" %}
+                {{ reference.volume }}{% endif %}{% if reference.number and reference.number != "None" %}
+                ({{ reference.number }}),{% endif %}
+
+            {{ reference.year }}
+
+        {% endif %}
+        </a>
+
+        <form action="/delete-reference/{{ reference.id }}" method="POST" style="display:inline">
+        <button class="delete-button" type="submit" title="Delete reference" aria-label="Delete reference" onclick="return confirm('Delete this reference?')">
+        </button>
+        </form>
         </center>
-        <br />
+        <br>
 
-        {% endfor %}
+    {% endfor %}
     </p>
-</div>
+    </div>
 {% endblock %}

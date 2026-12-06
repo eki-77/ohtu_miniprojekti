@@ -1,14 +1,17 @@
 {% extends "layout.html" %}
 {% block title %}Generate BibTeX{% endblock %}
 {% block body %}
-    <h2 class="center">Select references to include</h2>
+    <br>
+    <h2 class="center page-title">Select references to include</h2>
 
     <form method="post">
         <p class="center">
             <input type="checkbox" id="selectAllCheckboxes" checked>
             <label for="selectAllCheckboxes">Select all</label>
         </p>
+        <br>
 
+        <div class="centered">
         {% for reference in references %}
             <div class="center">
                 <input type="checkbox" id="reference-{{ reference.id }}"
@@ -37,12 +40,14 @@
         {% else %}
             <p class="center">No references have been added yet.</p>
         {% endfor %}
-
+        </div>
+        <br>
         <div class="center">
-            <button type="submit" formaction="{{ url_for('preview_bibtex') }}">
+            <button type="submit" formaction="{{ url_for('preview_bibtex') }}" class="primary-button">
                 Preview selected references
             </button>
-            <button type="submit" formaction="{{ url_for('download_bibtex') }}">
+
+            <button type="submit" formaction="{{ url_for('download_bibtex') }}" class="primary-button">
                 Download .bib file
             </button>
         </div>

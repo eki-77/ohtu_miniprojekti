@@ -1,171 +1,473 @@
+body {
+  background-color: #f7f7f3;
+}
+
 .header {
-    padding: 4px;
-    text-align: left;
-    background: #4787e7;
-    color: rgb(236, 255, 227);
-    font-size: 10px;
+  position: relative;
+  min-height: 100px;
+  box-sizing: border-box;
+  padding: 10px;
+  text-align: center;
+  background: #8CC4CA;
+  color: #fffffc;
+  font-size: 30px;
+  font-family: Arial, Helvetica, sans-serif;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.centered {
-    width: 450px;
-    margin: 0 auto; /* centers horizontally */
-    padding: 15px;
-    margin-top: 20px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 0 14px rgba(50, 53, 245, 0.541);
+.different-font {
+  font-family: 'Courier New', Courier, monospace;
+  display:inline;
 }
 
-.centered-red {
-    width: 350px;
-    margin: 0 auto; /* centers horizontally */
-    padding: 15px;
-    margin-top: 20px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 0 14px rgba(223, 26, 43, 0.418);
+.silly-button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 76px;
+  height: 48px;
+  padding: 4px;
+  font-size: 12px;
+  line-height: 1.1;
+  border-radius: 10px;
+  border: 0px;
+  box-shadow: 0 8px 10px rgb(41 62 62 / 28%);
+  background-color: #f7f7f3;
 }
 
-.centered-green {
-    width: 350px;
-    margin: 0 auto; /* centers horizontally */
-    padding: 15px;
-    margin-top: 20px;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 0 14px rgba(42, 218, 110, 0.418);
+.video-popup {
+  position: fixed;
+  z-index: 1000;
+  top: 120px;
+  right: 20px;
+  width: min(360px, calc(100vw - 24px));
+  overflow: hidden;
+  border: 1px solid #6b9fa3;
+  border-radius: 10px;
+  background: #fffffc;
+  box-shadow: 0 0 10px #d1d1cb;
 }
 
-.button {
-    background-color: #ffffff;
-    color: rgb(201, 82, 82);
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 10px;
-    border-radius: 12px;
-    border: 1px dashed;
-    cursor: pointer;
+.video-popup-second {
+  top: 165px;
+  right: 60px;
+}
+
+.video-popup[hidden] {
+  display: none;
+}
+
+.video-popup-titlebar {
+  display: flex;
+  min-height: 38px;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 8px 6px 12px;
+  background: #8cc4ca;
+  color: #fffffc;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: move;
+  touch-action: none;
+  user-select: none;
+}
+
+.video-popup-close {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.video-popup-close:hover {
+  background: rgb(255 255 255 / 20%);
+}
+
+.video-popup-content {
+  aspect-ratio: 16 / 9;
+  background: #171717;
+}
+
+.video-popup-content iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
 }
 
 .no-link-dark {
-    text-decoration: none;
-    color: #4787e7;
-    font-weight: bold;
+  text-decoration: none;
+  color: #43322b;
+  font-weight: bold;
+}
+
+.no-link-dark:hover {
+  color: #9e6a55;
+}
+
+.home-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
+  min-height: 20px;
+  margin: 8px auto;
+  padding-left: 26px;
+  background-position: left center;
+  background-repeat: no-repeat;
+  background-size: 18px 18px;
+}
+
+.add-action {
+  background-image: url("add.svg");
+}
+
+.add-action:hover {
+  background-image: url("add_hover.svg");
+}
+
+.generate-action {
+  background-image: url("generate.svg");
+}
+
+.generate-action:hover {
+  background-image: url("generate_hover.svg");
+}
+
+.download-action {
+  background-image: url("download.svg");
+}
+
+.download-action:hover {
+  background-image: url("download_hover.svg");
+}
+
+.centered {
+  width: min(600px, calc(100% - 64px));
+  margin: 20px auto 0;
+  padding: 24px;
+  background: linear-gradient(#fffffc, #fdfdfb);
+  border-radius: 13px;
+  box-shadow: 0 0 10px #d1d1cb;
+}
+
+.page-title {
+  margin: 28px 16px 18px;
+  font-size: 25px;
+}
+
+.form-card {
+  margin-top: 0;
+}
+
+.reference-form {
+  display: grid;
+  gap: 15px;
+}
+
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+
+.form-field label {
+  color: #43322b;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #d9dedb;
+  border-radius: 8px;
+  background: #fffffc;
+  color: #43322b;
+  font: inherit;
+  resize: vertical;
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+  outline: 2px solid #8cc4ca;
+  outline-offset: 1px;
+}
+
+.form-actions,
+.page-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.form-actions {
+  margin-top: 5px;
+}
+
+.primary-button {
+  min-height: 42px;
+  padding: 10px 18px;
+  border: 0;
+  border-radius: 8px;
+  background: #50a1aa;
+  color: #fffffc;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 2px;
+}
+
+.primary-button:hover {
+  background: #3f8992;
+}
+
+.secondary-action {
+  color: #6f7772;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.secondary-action:hover {
+  color: #50a1aa;
+  text-decoration: underline;
+}
+
+.page-actions {
+  margin: 0 16px 20px;
+}
+
+.bibtex-list {
+  width: min(760px, calc(100% - 64px));
+}
+
+.bibtex-entry {
+  overflow-x: auto;
+  margin: 0;
+  padding: 16px;
+  color: #43322b;
+  font-family: "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.bibtex-entry:last-child {
+  border-bottom: 0;
+}
+
+.empty-state {
+  margin: 0;
+  color: #777970;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .centered,
+  .bibtex-list {
+    width: calc(100% - 52px);
+    padding: 18px;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+}
+
+.centered-red {
+  width: 350px;
+  margin: 0 auto;   /* centers horizontally */
+  padding: 15px;
+  margin-top: 20px;
+  background: fffffc;
+  border-radius: 8px;
+  box-shadow: 0 0 14px #edadbe;
+}
+
+.centered-green {
+  width: 350px;
+  margin: 0 auto;   /* centers horizontally */
+  padding: 15px;
+  margin-top: 20px;
+  background: fffffc;
+  border-radius: 8px;
+  box-shadow: 0 0 14px #c4eaab;
+}
+
+.delete-button {
+  margin-bottom: 2px;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  vertical-align: middle;
+  background: transparent url("delete.svg") center / 18px 18px no-repeat;
+}
+
+.delete-button:hover {
+  background: transparent url("delete_hover.svg") center / 18px 18px no-repeat;
 }
 
 .center {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin-top: 5xp;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 5px;
+  color: #43322b;
 }
 
 .search {
-    gap: 6px;
-    margin-top: 15px;
+  gap: 6px;
+  margin-top: 15px;
+  ;
+}
+
+.search-bar {
+  width: 25em;
+  height: 2.3em;
+  border-radius: 10px;
+  border: 0px;
+  box-shadow: 0 0 5px #d1d1cb;
+  background:  #fffffc;
+  padding: 10px;
+}
+
+.search-button {
+  width: 20px;
+  height: 2.3em;
+  font-size: 0;
+  border-radius: 5px;
+  border: 0px;
+  background: #f7f7f3 url("searchicon2.svg") center / 20px 20px no-repeat;
+}
+
+.clear-button {
+  width: 20px;
+  height: 2.3em;
+  border-radius: 5px;
+  border: 0px;
+  background: #f7f7f3 url("close.svg") center / 20px 20px no-repeat;
 }
 
 .gray {
-    color: rgb(138, 141, 145);
-    font-style: italic;
-    font-size: 15px;
+  color: #999988;
+  font-style: italic;
+  font-size: 15px;
 }
 
 .smaller {
-    font-size: 12px;
+  font-size: 12px;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .ref {
-    text-decoration: none;
-    color: black;
+  text-decoration :none;
+  color: #43322b;
 }
 
 .ref:hover {
-    color: rgb(33, 107, 205);
-}
-
-.bibtex-download {
-    display: flex;
-    justify-content: center;
-    margin: 24px auto;
-}
-
-.bibtex-download-button {
-    min-width: 180px;
-    padding: 10px 18px;
-    cursor: pointer;
-}
-
-.bibtex-back-link {
-    margin-top: 16px;
+  color: #50a1aa;
 }
 
 .filters {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
 }
 
 .year-filter {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .year-label {
-    min-width: 3em;
-    text-align: center;
-    font-variant-numeric: tabular-nums;
+  min-width: 3em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Two-ended slider, adapted from https://stackoverflow.com/a/77669397 */
 .slider {
-    position: relative;
-    width: 240px;
-    height: 20px;
+  position: relative;
+  width: 240px;
+  height: 20px;
 }
 
 .slider input {
-    --start: 0%;
-    --stop: 100%;
-    -webkit-appearance: none;
-    appearance: none;
-    background: none;
-    pointer-events: none;
-    position: absolute;
-    top: 8px;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    margin: 0;
+  --start: 0%;
+  --stop: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  margin: 0;
 }
 
 .slider input:first-of-type {
-    background-image: linear-gradient(
-        to right,
-        lightgrey var(--start),
-        #4787e7 var(--start),
-        #4787e7 var(--stop),
-        lightgrey var(--stop)
-    );
+  background-image: linear-gradient(
+    to right,
+    lightgrey var(--start),
+    #50a1aa var(--start),
+    #50a1aa var(--stop),
+    lightgrey var(--stop)
+  );
 }
 
-.slider ::-moz-range-thumb {
-    cursor: pointer;
-    pointer-events: auto;
-}
-
+.slider ::-moz-range-thumb,
 .slider ::-webkit-slider-thumb {
-    cursor: pointer;
-    pointer-events: auto;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.bibtex-download {
+  display: flex;
+  justify-content: center;
+  margin: 24px auto;
+}
+
+.bibtex-download-button {
+  min-width: 180px;
+  padding: 10px 18px;
+  cursor: pointer;
+}
+
+.home-button {
+    position: absolute;
+    left: 20px;
+    top: 48%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+}
+
+.home-button img {
+    width: 32px;
+    height: 32px;
 }
