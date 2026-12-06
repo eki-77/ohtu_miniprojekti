@@ -1,41 +1,34 @@
-<!-- if silly true: css link = silly stuyle -->
-<!-- else link style.css -->
-
-<head>
-    <title>Miniprojekti</title>
-    <link rel="stylesheet" href="/static/styles.css">
-    <!-- <link rel="stylesheet" href="/static/styles.css"> -->
-</head>
-
-<body>
-
-<header class="header">Miniprojekti</header>
+{% extends "layout.html" %}
+{% block title %}Miniproject{% endblock %}
+{% block body %}
 
 <br>
 
-<form action="">
-<button type="button">get silly with it</button> <!-- sets value to true -->
-</form>
 
 
 
     {% for message in get_flashed_messages() %}
         <p class="centered-green"> {{message}} </p>
+        <br>
     {% endfor %}
 
-    <p class="center">Current references count: {{count}}.</p>
+    <p class="center">Current references count: {{count}}</p>
 
-    <a href="/new-reference" class="no-link-dark center">✚ Add a new book reference</a>
-    <a href="/new-article-reference" class="no-link-dark center">✚ Add a new article reference</a>
+    <a href="/new-reference" class="home-action no-link-dark add-action">
+        Add a new book reference
+    </a>
 
-    <a href="/bibtex_page" class="no-link-dark center smaller"><span aria-hidden="true">⬇︎ </span><span>Generate a BibTeX file</span></a>
+    <a href="/new-article-reference" class="home-action no-link-dark add-action">
+        Add a new article reference
+    </a>
+
+    <a href="/bibtex_page" class="home-action no-link-dark generate-action">Generate a BibTeX file</a>
 
     <form action="/" method="get" class="center search">
-        <input type="search" id="search" name="q" value="{{ search }}"
-               placeholder="Search">
-        <button type="submit">Search</button>
+        <input class="search-bar"type="search" id="search" name="q" value="{{ search }}"cplaceholder="Search">
+        <button type="submit" class="search-button" title="Search"></button>
         {% if search %}
-            <a href="/" class="no-link-dark smaller">Clear</a>
+            <a href="/" class="clear-button" title="Clear"></a>
         {% endif %}
     </form>
 
@@ -72,10 +65,8 @@
         </a>
 
         <form action="/delete-reference/{{ reference.id }}" method="POST" style="display:inline">
-        <button class="button" type="submit"
-                onclick="return confirm('Delete this reference?')">
-                ❌
-            </button>
+        <button class="delete-button" type="submit" title="Delete reference" aria-label="Delete reference" onclick="return confirm('Delete this reference?')">
+        </button>
         </form>
         </center>
         <br>
@@ -83,4 +74,4 @@
     {% endfor %}
     </p>
     </div>
-</body>
+{% endblock %}

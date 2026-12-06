@@ -1,39 +1,48 @@
 {% extends "layout.html" %} {% block title %}Edit reference{% endblock %}
 {% block body %}
-
-        <h2 class="center">Edit a book reference</h2>
+        <br>
+        <h2 class="center page-title">Edit a book reference</h2>
 
         {% for message in get_flashed_messages() %}
             <p class="centered-red"> {{message}} </p>
+            <br>
         {% endfor %}
-
-        <div class="centered">
-        <form action="/edit/{{reference.id}}" method="post">
+        <br>
+        <main class="centered form-card">
+        <form action="/edit/{{reference.id}}" method="post" class="reference-form">
 
             <input type="hidden" id="type" name="type" value="{{reference.cite_type}}">
 
-            <label for="key">Citation key:</label> <br />
+            <div class="form-field">
+            <label for="key">Citation key:</label>
             <textarea type="text" id="key" name="key" rows="1" required>{{reference.citation_key or reference.key}}</textarea>
-            <br />
+            </div>
 
-            <label for="title">Title:</label> <br />
+            <div class="form-field">
+            <label for="title">Title:</label>
             <textarea type="text" id="title" name="title" rows="2" required>{{reference.title}}</textarea>
-            <br />
+            </div>
 
-            <label for="author">Author:</label> <br />
+            <div class="form-field">
+            <label for="author">Author:</label>
             <textarea type="text" id="author" name="author" rows="2" required>{{reference.author}}</textarea>
-            <br />
+            </div>
 
-            <label for="publisher">Publisher:</label> <br />
+            <div class="form-field">
+            <label for="publisher">Publisher:</label>
             <textarea type="text" id="publisher" name="publisher" rows="2">{{reference.publisher}}</textarea>
-            <br />
+            </div>
 
-            <label for="year">Year:</label> <br />
+            <div class="form-field">
+            <label for="year">Year:</label>
             <input type="number" id="year" name="year" rows="1" value="{{ reference.year }}" required>
-            <br />
+            </div>
 
-            <p><button type="submit">Proceed with changes</button></p>
+            <div class="form-actions">
+                <button type="submit" class="primary-button">Proceed with changes</button>
+                <a href="/" class="secondary-action">Cancel</a>
+            </div>
 
         </form>
-        </div>
+        </main>
 {% endblock %}
