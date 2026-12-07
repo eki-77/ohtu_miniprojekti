@@ -1,6 +1,5 @@
 PRAGMA foreign_keys = ON;
 
--- All references
 CREATE TABLE all_references (
 -- Base queries
     id INTEGER PRIMARY KEY,
@@ -23,7 +22,6 @@ CREATE TABLE all_references (
     url TEXT
 );
 
--- Only authors (This way they are easier to put in order or filter)
 CREATE TABLE authors (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL UNIQUE
@@ -43,9 +41,3 @@ CREATE TABLE reference_authors (
     FOREIGN KEY (author_id)
         REFERENCES authors(id) ON DELETE CASCADE
 );
-
--- CREATE TABLE tags (
--- );
---
--- CREATE TABLE reference_tags (
--- );
