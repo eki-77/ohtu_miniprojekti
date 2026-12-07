@@ -439,12 +439,27 @@ body {
   );
 }
 
-.slider ::-moz-range-thumb,
-.slider ::-webkit-slider-thumb {
+.slider input::-moz-range-thumb {
   cursor: pointer;
   pointer-events: auto;
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #50a1aa;
 }
 
+.slider input::-webkit-slider-thumb {
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border: none;
+  border-radius: 50%;
+  background: #50a1aa;
+}
 .bibtex-download {
   display: flex;
   justify-content: center;
