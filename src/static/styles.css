@@ -156,7 +156,7 @@ body {
 }
 
 .centered {
-  width: min(600px, calc(100% - 64px));
+  width: min(650px, calc(100% - 64px));
   margin: 20px auto 0;
   padding: 24px;
   background: linear-gradient(#fffffc, #fdfdfb);
@@ -259,18 +259,23 @@ body {
 }
 
 .bibtex-entry {
-  overflow-x: auto;
+  overflow-wrap: anywhere;
   margin: 0;
-  padding: 16px;
+  padding: 20px;
   color: #43322b;
   font-family: "Courier New", monospace;
   font-size: 14px;
   line-height: 1.65;
+  box-sizing: border-box;
   white-space: pre-wrap;
 }
 
 .bibtex-entry:last-child {
   border-bottom: 0;
+}
+
+.centered.bibtex-entry {
+  margin: 20px auto 0;
 }
 
 .empty-state {
@@ -383,6 +388,7 @@ body {
 .ref {
   text-decoration :none;
   color: #43322b;
+  word-break: break-word;
 }
 
 .ref:hover {
